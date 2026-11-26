@@ -1,0 +1,16 @@
+{%- comment -%} Parámetros: id (único) {%- endcomment -%}
+{%- form 'customer', id: id, class: 'newsletter-form' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <p class="form-success" role="status">{{ 'newsletter.success' | t }}</p>
+  {%- else -%}
+    <div class="newsletter-form__row">
+      <label class="visually-hidden" for="{{ id }}-email">{{ 'newsletter.email' | t }}</label>
+      <input id="{{ id }}-email" class="field__input" type="email" name="contact[email]" placeholder="{{ 'newsletter.email' | t }}" required autocomplete="email" value="{{ form.email }}">
+      <button type="submit" class="btn btn--primary">{{ 'newsletter.subscribe' | t }}</button>
+    </div>
+    {%- if form.errors -%}
+      <p class="form-error" role="alert">{{ 'newsletter.error' | t }}</p>
+    {%- endif -%}
+  {%- endif -%}
+{%- endform -%}

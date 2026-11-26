@@ -1,0 +1,93 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Premium Fashion Argentina",
+    "theme_version": "1.0.0",
+    "theme_author": "Ángel Sport Fit",
+    "theme_documentation_url": "https://help.shopify.com/es/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/es"
+  },
+  {
+    "name": "Marca",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "range", "id": "logo_width", "label": "Ancho del logo (escritorio)", "min": 40, "max": 220, "step": 5, "unit": "px", "default": 90 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon (32x32 px)" },
+      { "type": "paragraph", "content": "Si no subís un logo, se muestra el nombre de la tienda en texto." }
+    ]
+  },
+  {
+    "name": "Colores",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Fondo", "default": "#ffffff" },
+      { "type": "color", "id": "color_surface", "label": "Fondo alternativo (superficies)", "default": "#f5f5f2" },
+      { "type": "color", "id": "color_text", "label": "Texto principal", "default": "#141414" },
+      { "type": "color", "id": "color_muted", "label": "Texto secundario", "default": "#6b6b66" },
+      { "type": "color", "id": "color_border", "label": "Líneas y bordes", "default": "#e4e4df" },
+      { "type": "color", "id": "color_accent", "label": "Color de acento de marca", "default": "#8dc63f" },
+      { "type": "color", "id": "color_accent_contrast", "label": "Texto sobre el acento", "default": "#141414" },
+      { "type": "color", "id": "color_button", "label": "Botones principales", "default": "#141414" },
+      { "type": "color", "id": "color_button_text", "label": "Texto de botones principales", "default": "#ffffff" },
+      { "type": "color", "id": "color_sale", "label": "Precio en oferta", "default": "#c0392b" }
+    ]
+  },
+  {
+    "name": "Tipografía",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Fuente de títulos", "default": "montserrat_n7" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Fuente de texto", "default": "montserrat_n4" },
+      { "type": "checkbox", "id": "heading_uppercase", "label": "Títulos en mayúsculas", "default": false },
+      { "type": "range", "id": "heading_scale", "label": "Escala de títulos", "min": 80, "max": 130, "step": 5, "unit": "%", "default": 100 }
+    ]
+  },
+  {
+    "name": "Diseño",
+    "settings": [
+      { "type": "select", "id": "page_width", "label": "Ancho máximo de página", "default": "1600", "options": [
+        { "value": "1280", "label": "Estándar" }, { "value": "1600", "label": "Amplio" }, { "value": "2000", "label": "Completo" } ] },
+      { "type": "range", "id": "radius_button", "label": "Redondeo de botones", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
+      { "type": "range", "id": "radius_media", "label": "Redondeo de imágenes", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 0 },
+      { "type": "select", "id": "card_ratio", "label": "Proporción de fotos de producto", "default": "4 / 5", "options": [
+        { "value": "1 / 1", "label": "Cuadrada" }, { "value": "4 / 5", "label": "Retrato (4:5)" }, { "value": "2 / 3", "label": "Alta (2:3)" } ] }
+    ]
+  },
+  {
+    "name": "Animaciones",
+    "settings": [
+      { "type": "checkbox", "id": "animations_reveal", "label": "Animaciones de aparición al hacer scroll", "default": true },
+      { "type": "checkbox", "id": "animations_page_transition", "label": "Transición suave entre páginas", "default": true },
+      { "type": "checkbox", "id": "header_hide_on_scroll", "label": "Ocultar el encabezado al bajar y mostrarlo al subir", "default": false },
+      { "type": "paragraph", "content": "Si la persona tiene activada la opción de movimiento reducido en su dispositivo, las animaciones se desactivan solas." }
+    ]
+  },
+  {
+    "name": "Carrito",
+    "settings": [
+      { "type": "number", "id": "free_shipping_threshold", "label": "Monto para envío gratis (en pesos)", "info": "Dejalo vacío para ocultar la barra de progreso. Debe coincidir con la tarifa de envío gratis que configures en Envíos de Shopify." },
+      { "type": "text", "id": "free_shipping_text", "label": "Texto: falta para envío gratis", "info": "Usá [monto] donde quieras mostrar lo que falta.", "default": "Te faltan [monto] para tener envío gratis" },
+      { "type": "text", "id": "free_shipping_done", "label": "Texto: envío gratis logrado", "default": "¡Tenés envío gratis!" },
+      { "type": "checkbox", "id": "cart_note", "label": "Permitir nota del pedido en el carrito", "default": false }
+    ]
+  },
+  {
+    "name": "Productos",
+    "settings": [
+      { "type": "page", "id": "size_guide_page", "label": "Página de la guía de talles", "info": "Se abre en una ventana desde la selección de talle." },
+      { "type": "checkbox", "id": "quick_add", "label": "Mostrar «Agregar rápido» en las tarjetas", "default": true },
+      { "type": "checkbox", "id": "show_vendor", "label": "Mostrar marca / proveedor", "default": false },
+      { "type": "checkbox", "id": "card_hover_image", "label": "Mostrar la segunda foto al pasar el mouse", "default": true },
+      { "type": "textarea", "id": "color_map", "label": "Colores de los selectores", "info": "Un color por línea con el formato Nombre:#hex. Si usás colores nativos de Shopify (categoría de producto), se usan esos.", "default": "Negro:#141414\nBlanco:#ffffff\nCrudo:#efe9dc\nBeige:#d8c8a8\nArena:#cdb891\nGris:#9a9a9a\nGris oscuro:#4a4a4a\nAzul:#2b4a8b\nAzul marino:#14213d\nCeleste:#8fb8e0\nVerde:#3f7d4e\nVerde militar:#4b5320\nVerde lima:#8dc63f\nRojo:#c0392b\nBordó:#6d1a2a\nRosa:#f0a8b8\nLila:#b9a3d9\nVioleta:#6b3fa0\nNaranja:#e8812b\nAmarillo:#f2c744\nMarrón:#6b4423" }
+    ]
+  },
+  {
+    "name": "Redes sociales",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram (URL)" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook (URL)" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok (URL)" },
+      { "type": "text", "id": "social_whatsapp", "label": "WhatsApp (URL, ej: https://wa.me/549...)" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube (URL)" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest (URL)" }
+    ]
+  }
+]

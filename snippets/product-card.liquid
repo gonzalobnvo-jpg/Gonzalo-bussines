@@ -1,0 +1,74 @@
+{%- comment -%}
+  Tarjeta de producto. Parámetros: product, sizes (opcional), eager (opcional, true para carga inmediata)
+{%- endcomment -%}
+{%- liquid
+  assign first = product.featured_media
+  assign second = nil
+  if settings.card_hover_image and product.media.size > 1
+    assign second = product.media[1]
+    if second.media_type != 'image'
+      assign second = nil
+    endif
+  endif
+  assign load = 'lazy'
+  if eager
+    assign load = 'eager'
+  endif
+  assign img_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<article class="card" data-product-card>
+  <div class="card__media-wrap">
+    <a class="card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {%- if first -%}
+        {{ first | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: load, class: 'card__img card__img--main', alt: first.alt | default: product.title }}
+        {%- if second -%}
+          {{ second | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: img_sizes, loading: 'lazy', class: 'card__img card__img--hover', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'card__img card__placeholder' }}
+      {%- endif -%}
+    </a>
+    <div class="card__badges">
+      {%- unless product.available -%}<span class="badge badge--soldout">{{ 'products.sold_out' | t }}</span>
+      {%- elsif on_sale -%}<span class="badge badge--sale">{{ 'products.sale' | t }}</span>{%- endunless -%}
+    </div>
+    {%- if settings.quick_add and product.available -%}
+      {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+        {%- form 'product', product, class: 'card__quick', data-ajax-cart: '' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="card__quick-btn" data-add-btn>
+            <span>{{ 'products.add_quick' | t }}</span>{% render 'icon', name: 'plus', size: 16 %}
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <div class="card__quick">
+          <button type="button" class="card__quick-btn" data-quick-view="{{ product.url }}">
+            <span>{{ 'products.add_quick' | t }}</span>{% render 'icon', name: 'plus', size: 16 %}
+          </button>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="card__info">
+    {%- if settings.show_vendor and product.vendor != blank -%}<p class="card__vendor">{{ product.vendor }}</p>{%- endif -%}
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {% render 'price', product: product %}
+    {%- for option in product.options_with_values -%}
+      {%- assign onm = option.name | downcase -%}
+      {%- if onm contains 'color' and option.values.size > 1 -%}
+        <ul class="card__swatches" aria-label="{{ option.name | escape }}">
+          {%- for value in option.values limit: 6 -%}
+            {%- assign vname = value.name | default: value -%}
+            <li class="swatch" style="{% render 'swatch', value: value %}" title="{{ vname | escape }}"><span class="visually-hidden">{{ vname }}</span></li>
+          {%- endfor -%}
+          {%- if option.values.size > 6 -%}<li class="card__more">+{{ option.values.size | minus: 6 }}</li>{%- endif -%}
+        </ul>
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</article>

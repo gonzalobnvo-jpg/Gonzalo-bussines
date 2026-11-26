@@ -1,0 +1,85 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+-%}
+<header class="header" data-header>
+  <div class="header__inner container">
+    <button type="button" class="icon-btn header__burger" data-open="#MobileMenu" aria-label="{{ 'general.menu' | t }}" aria-controls="MobileMenu">{% render 'icon', name: 'menu', size: 24 %}</button>
+
+    <a class="header__logo" href="{{ routes.root_url }}">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 400 | image_tag: widths: '100, 200, 300, 400', sizes: '120px', loading: 'eager', fetchpriority: 'high', class: 'header__logo-img', alt: shop.name }}
+      {%- else -%}
+        <img class="header__logo-img" src="{{ 'logo-angel-sport-fit.png' | asset_url }}" width="660" height="440" alt="{{ shop.name | escape }}" loading="eager">
+      {%- endif -%}
+    </a>
+
+    <nav class="header__nav" aria-label="Principal">
+      <ul class="nav">
+        {%- for link in menu.links -%}
+          <li class="nav__item{% if link.links != blank %} has-children{% endif %}">
+            <a class="nav__link{% if link.active or link.child_active %} is-active{% endif %}" href="{{ link.url }}" {% if link.links != blank %}aria-haspopup="true"{% endif %}>{{ link.title }}</a>
+            {%- if link.links != blank -%}
+              <ul class="nav__dropdown">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <button type="button" class="icon-btn" data-open="#SearchOverlay" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search', size: 22 %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn header__account" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'account', size: 22 %}</a>
+      {%- endif -%}
+      <button type="button" class="icon-btn header__cart" data-open="#CartDrawer" aria-label="{{ 'general.cart' | t }}" aria-controls="CartDrawer">
+        {% render 'icon', name: 'cart', size: 22 %}
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay overlay--left" id="MobileMenu" data-overlay hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}">
+  <div class="overlay__backdrop" data-close></div>
+  <div class="drawer drawer--left">
+    <div class="drawer__head">
+      <span class="drawer__title">{{ 'general.menu' | t }}</span>
+      <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav class="drawer__body mobile-nav" aria-label="Móvil">
+      <ul>
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links != blank -%}
+              <details>
+                <summary>{{ link.title }}{% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+                <ul>
+                  <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                  {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="mobile-nav__account" href="{{ routes.account_url }}">{% render 'icon', name: 'account', size: 20 %} {{ 'general.account' | t }}</a>
+      {%- endif -%}
+      {% render 'social-links' %}
+    </nav>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Encabezado",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menú principal", "default": "main-menu", "info": "Editá los links en Contenido → Menús. Ej: Inicio, Nueva colección, Hombres, Mujeres, Colecciones." }
+  ]
+}
+{% endschema %}

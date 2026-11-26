@@ -1,0 +1,35 @@
+{%- liquid
+  assign body_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+-%}
+{%- style -%}
+  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+  {{ body_bold | font_face: font_display: 'swap' }}
+  :root {
+    --color-bg: {{ settings.color_background }};
+    --color-surface: {{ settings.color_surface }};
+    --color-text: {{ settings.color_text }};
+    --color-muted: {{ settings.color_muted }};
+    --color-border: {{ settings.color_border }};
+    --color-accent: {{ settings.color_accent }};
+    --color-accent-contrast: {{ settings.color_accent_contrast }};
+    --color-btn: {{ settings.color_button }};
+    --color-btn-text: {{ settings.color_button_text }};
+    --color-sale: {{ settings.color_sale }};
+    --font-heading: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading-weight: {{ settings.type_heading_font.weight }};
+    --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-body-weight: {{ settings.type_body_font.weight }};
+    --font-body-bold: {{ body_bold.weight }};
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --heading-transform: {% if settings.heading_uppercase %}uppercase{% else %}none{% endif %};
+    --page-width: {{ settings.page_width }}px;
+    --radius-btn: {{ settings.radius_button }}px;
+    --radius-media: {{ settings.radius_media }}px;
+    --card-ratio: {{ settings.card_ratio }};
+    --logo-width: {{ settings.logo_width }}px;
+  }
+  {%- if settings.animations_page_transition %}
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  {%- endif %}
+{%- endstyle -%}

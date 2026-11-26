@@ -1,0 +1,59 @@
+{%- comment -%} Prenda dentro del panel «En este look». Parámetros: product, number, uid (id único del look) {%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign now_s = 'now' | date: '%s'
+  assign pub_s = product.published_at | date: '%s'
+  assign age = now_s | minus: pub_s
+  assign multi = false
+  unless product.has_only_default_variant
+    assign multi = true
+  endunless
+-%}
+<div class="lp" data-look-item data-product-id="{{ product.id }}" data-multi="{{ multi }}" data-product-title="{{ product.title | escape }}" data-number="{{ number }}"
+  data-variant="{% if multi == false %}{{ current.id }}{% endif %}" data-price="{{ current.price }}" data-compare="{{ current.compare_at_price | default: 0 }}" data-available="{{ product.available }}">
+  <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  <div class="lp__row">
+    <a class="lp__img" href="{{ product.url }}">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '80px', loading: 'lazy', alt: product.featured_media.alt | default: product.title }}
+      {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+      <span class="lp__num">{{ number }}</span>
+    </a>
+    <div class="lp__info">
+      {%- if age < 2592000 and age >= 0 -%}<span class="badge badge--new">{{ 'products.new' | t }}</span>{%- endif -%}
+      {%- if product.vendor != blank and settings.show_vendor -%}<span class="lp__vendor">{{ product.vendor }}</span>{%- endif -%}
+      <a class="lp__title" href="{{ product.url }}">{{ product.title }}</a>
+      {% render 'price', product: product %}
+    </div>
+    <button type="button" class="lp__toggle" data-lp-toggle aria-expanded="false" aria-label="{{ 'products.add_to_cart' | t }}: {{ product.title | escape }}" {% unless product.available %}disabled{% endunless %}>
+      <span class="lp__plus">{% render 'icon', name: 'plus', size: 18 %}</span>
+      <span class="lp__done">{% render 'icon', name: 'check', size: 18 %}</span>
+    </button>
+  </div>
+  {%- if multi -%}
+    <div class="lp__expand" data-lp-expand>
+      {%- for option in product.options_with_values -%}
+        {%- assign onm = option.name | downcase -%}
+        {%- assign is_color = false -%}
+        {%- if onm contains 'color' -%}{%- assign is_color = true -%}{%- endif -%}
+        <fieldset class="opt{% if is_color %} opt--color{% endif %}" data-option data-option-index="{{ forloop.index0 }}" data-option-name="{{ option.name | escape }}">
+          <legend class="opt__legend"><span>{{ option.name }}: <strong data-option-selected></strong></span></legend>
+          <div class="opt__values">
+            {%- assign oi = forloop.index0 -%}
+            {%- for value in option.values -%}
+              {%- assign vname = value.name | default: value -%}
+              {%- assign rid = 'lp-' | append: uid | append: '-' | append: number | append: '-' | append: oi | append: '-' | append: forloop.index -%}
+              <input class="opt__input" type="radio" id="{{ rid }}" name="lp-{{ uid }}-{{ number }}-{{ oi }}" value="{{ vname | escape }}">
+              {%- if is_color -%}
+                <label class="opt__swatch" for="{{ rid }}" title="{{ vname | escape }}"><span class="swatch swatch--lg" style="{% render 'swatch', value: value %}"></span><span class="visually-hidden">{{ vname }}</span></label>
+              {%- else -%}
+                <label class="opt__chip" for="{{ rid }}">{{ vname }}</label>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+      <button type="button" class="btn btn--primary btn--block" data-lp-add>{{ 'products.add_to_cart' | t }}</button>
+    </div>
+  {%- endif -%}
+</div>

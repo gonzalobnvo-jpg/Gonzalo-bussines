@@ -1,0 +1,27 @@
+{%- comment -%} Uso: {% render 'swatch', value: option_value %} -> imprime el estilo de fondo del círculo de color {%- endcomment -%}
+{%- liquid
+  assign nm = value.name | default: value
+  assign nm_l = nm | downcase
+  assign hex = ''
+  if value.swatch.color
+    assign hex = value.swatch.color
+  endif
+  if hex == blank
+    assign lines = settings.color_map | strip | newline_to_br | split: '<br />'
+    for line in lines
+      assign parts = line | split: ':'
+      assign key = parts[0] | strip | downcase
+      if key == nm_l
+        assign hex = parts[1] | strip
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if value.swatch.image -%}
+  background-image:url({{ value.swatch.image | image_url: width: 64 }});background-size:cover
+{%- elsif hex != blank -%}
+  background-color:{{ hex }}
+{%- else -%}
+  background-color:var(--color-surface)
+{%- endif -%}

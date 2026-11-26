@@ -1,0 +1,55 @@
+<section class="section container container--narrow faq">
+  <h1 class="h1 page-title">{{ section.settings.heading | default: page.title }}</h1>
+  {%- if page.content != blank -%}<div class="rte faq__intro">{{ page.content }}</div>{%- endif -%}
+  <div class="faq__list">
+    {%- for block in section.blocks -%}
+      <details class="acc" {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question }}{% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+        <div class="acc__body rte">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Preguntas frecuentes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "info": "Vacío = título de la página"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Hacen envíos a todo el país?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "<p>Escribí acá la respuesta con los datos reales de tu negocio.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

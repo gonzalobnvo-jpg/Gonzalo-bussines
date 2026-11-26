@@ -1,0 +1,120 @@
+{%- liquid
+  assign has_content = false
+  if section.blocks.size > 0
+    assign has_content = true
+  endif
+  assign rating_sum = 0
+  assign rating_n = 0
+  for block in section.blocks
+    if block.type == 'review'
+      assign rating_sum = rating_sum | plus: block.settings.rating
+      assign rating_n = rating_n | plus: 1
+    endif
+  endfor
+-%}
+{%- if has_content or request.design_mode -%}
+<section class="section container reveal reviews">
+  <header class="section__head">
+    <div>
+      {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="h2">{{ section.settings.heading | default: 'Opiniones de clientes' }}</h2>
+    </div>
+    {%- if rating_n > 0 -%}
+      <div class="reviews__avg">
+        {%- assign avg = rating_sum | times: 1.0 | divided_by: rating_n | round: 1 -%}
+        <strong>{{ avg }}</strong> {% render 'stars', rating: avg, max: 5, count: rating_n %}
+      </div>
+    {%- endif -%}
+  </header>
+  {%- unless has_content -%}
+    <p class="empty-note">{{ 'reviews.empty_editor' | t }}</p>
+  {%- endunless -%}
+  <div class="reviews__grid">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'review' -%}
+          <figure class="review" {{ block.shopify_attributes }}>
+            {% render 'stars', rating: block.settings.rating, max: 5 %}
+            <blockquote class="review__text">{{ block.settings.text }}</blockquote>
+            <figcaption class="review__meta">
+              <strong>{{ block.settings.author }}</strong>
+              {%- if block.settings.date != blank -%}<span>{{ block.settings.date }}</span>{%- endif -%}
+              {%- if block.settings.product != blank -%}<a href="{{ block.settings.product.url }}">{{ 'reviews.about_product' | t }} {{ block.settings.product.title }}</a>{%- endif -%}
+            </figcaption>
+          </figure>
+        {%- when '@app' -%}
+          <div class="reviews__app" {{ block.shopify_attributes }}>{% render block %}</div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Opiniones de clientes",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Texto pequeño superior",
+      "default": "Clientes"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Opiniones de clientes"
+    },
+    {
+      "type": "paragraph",
+      "content": "Usá bloques de aplicación (Judge.me, Loox, Okendo, Stamped, Shopify Product Reviews) o cargá solo opiniones reales de tus clientes. No inventes reseñas."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "review",
+      "name": "Opinión real",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Calificación",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Opinión"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Nombre de la persona"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Fecha (ej: 12/03/2026)"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Producto asociado"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Opiniones de clientes"
+    }
+  ]
+}
+{% endschema %}

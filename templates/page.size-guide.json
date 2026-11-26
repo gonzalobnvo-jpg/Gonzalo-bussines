@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "main": {
+      "type": "size-guide",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "c0": "S"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "c0": "M"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "c0": "L"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "c0": "XL"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "col_0": "Talle",
+        "col_1": "Busto / Pecho",
+        "col_2": "Cintura",
+        "col_3": "Cadera"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

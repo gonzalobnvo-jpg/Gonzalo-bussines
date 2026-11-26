@@ -1,0 +1,80 @@
+{%- comment -%}
+  Formulario de compra reutilizable (página de producto y vista rápida).
+  Parámetros: product, form_id, show_buy_now (bool), context ('page' | 'quick')
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign low = false
+  if current.inventory_management and current.inventory_quantity > 0 and current.inventory_quantity <= 5
+    assign low = true
+  endif
+-%}
+<div class="pform" data-product-form-root data-context="{{ context | default: 'page' }}" data-product-id="{{ product.id }}">
+  <script type="application/json" data-variants>{{ product.variants | json }}</script>
+
+  {%- form 'product', product, id: form_id, class: 'pform__form', novalidate: 'novalidate', data-ajax-cart: '' -%}
+    <input type="hidden" name="id" value="{{ current.id }}" data-variant-id {% if product.has_only_default_variant %}data-default{% endif %}>
+
+    {%- unless product.has_only_default_variant -%}
+      {%- for option in product.options_with_values -%}
+        {%- liquid
+          assign onm = option.name | downcase
+          assign is_color = false
+          assign is_size = false
+          if onm contains 'color'
+            assign is_color = true
+          endif
+          if onm contains 'talle' or onm contains 'size' or onm contains 'talla'
+            assign is_size = true
+          endif
+        -%}
+        <fieldset class="opt{% if is_color %} opt--color{% endif %}" data-option data-option-index="{{ forloop.index0 }}" data-option-name="{{ option.name | escape }}">
+          <legend class="opt__legend">
+            <span>{{ option.name }}: <strong data-option-selected>{{ option.selected_value }}</strong></span>
+            {%- if is_size and settings.size_guide_page != blank -%}
+              <button type="button" class="link-underline" data-open="#SizeGuideModal">{{ 'products.size_guide' | t }}</button>
+            {%- endif -%}
+          </legend>
+          <div class="opt__values">
+            {%- assign oi = forloop.index0 -%}
+            {%- for value in option.values -%}
+              {%- assign vname = value.name | default: value -%}
+              {%- assign rid = form_id | append: '-' | append: oi | append: '-' | append: forloop.index -%}
+              <input class="opt__input" type="radio" id="{{ rid }}" name="{{ form_id }}-opt-{{ oi }}" value="{{ vname | escape }}" {% if option.selected_value == vname %}checked{% endif %}>
+              {%- if is_color -%}
+                <label class="opt__swatch" for="{{ rid }}" title="{{ vname | escape }}">
+                  <span class="swatch swatch--lg" style="{% render 'swatch', value: value %}"></span>
+                  <span class="visually-hidden">{{ vname }}</span>
+                </label>
+              {%- else -%}
+                <label class="opt__chip" for="{{ rid }}">{{ vname }}</label>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+    {%- endunless -%}
+
+    <p class="pform__stock" data-availability {% if low %}data-low{% endif %}>
+      {%- if current.available -%}
+        {%- if low -%}{{ 'products.low_stock' | t: count: current.inventory_quantity }}{%- else -%}{{ 'products.in_stock' | t }}{%- endif -%}
+      {%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+    </p>
+
+    <div class="pform__buy">
+      <div class="qty" data-qty>
+        <button type="button" class="qty__btn" data-qty-step="-1" aria-label="{{ 'products.decrease_quantity' | t }}">{% render 'icon', name: 'minus', size: 16 %}</button>
+        <input class="qty__input" type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'products.quantity' | t }}">
+        <button type="button" class="qty__btn" data-qty-step="1" aria-label="{{ 'products.increase_quantity' | t }}">{% render 'icon', name: 'plus', size: 16 %}</button>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block" data-add-btn {% unless current.available %}disabled{% endunless %}>
+        <span data-add-label>{%- if current.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+      </button>
+    </div>
+
+    {%- if show_buy_now -%}
+      <div class="pform__dynamic">{{ form | payment_button }}</div>
+    {%- endif -%}
+    <p class="pform__error" data-form-error role="alert" hidden></p>
+  {%- endform -%}
+</div>

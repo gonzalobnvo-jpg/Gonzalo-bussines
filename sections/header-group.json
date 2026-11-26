@@ -1,0 +1,9 @@
+{
+  "name": "Encabezado",
+  "type": "header",
+  "sections": {
+    "announcement-bar": { "type": "announcement-bar", "blocks": { "a1": { "type": "announcement", "settings": { "text": "Envíos a todo el país" } } }, "block_order": ["a1"], "settings": {} },
+    "header": { "type": "header", "settings": { "menu": "main-menu" } }
+  },
+  "order": ["announcement-bar", "header"]
+}

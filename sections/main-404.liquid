@@ -1,0 +1,12 @@
+<section class="section container container--narrow empty-state notfound">
+  <p class="kicker">404</p>
+  <h1 class="h1">{{ 'pages.not_found_title' | t }}</h1>
+  <p class="muted">{{ 'pages.not_found_text' | t }}</p>
+  <a class="btn btn--primary" href="{{ routes.root_url }}">{{ 'pages.back_home' | t }}</a>
+</section>
+{% schema %}
+{
+  "name": "Página 404",
+  "settings": []
+}
+{% endschema %}

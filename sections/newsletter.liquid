@@ -1,0 +1,39 @@
+<section class="section container reveal newsletter">
+  <div class="newsletter__inner">
+    {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+    <h2 class="h2">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text }}</p>{%- endif -%}
+    {% render 'newsletter-form', id: section.id %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Texto pequeño superior",
+      "default": "Comunidad"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Sumate a la comunidad"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Texto",
+      "default": "Recibí lanzamientos, ofertas y novedades antes que nadie."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

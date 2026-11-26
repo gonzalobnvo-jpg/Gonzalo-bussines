@@ -1,0 +1,22 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ 'pages.gift_card_title' | t }} – {{ shop.name }}</title>
+    {% render 'css-variables' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="template-gift-card">
+    <main class="gift-card container container--narrow">
+      <h1 class="h2">{{ 'pages.gift_card_title' | t }}</h1>
+      <p class="muted">{{ shop.name }}</p>
+      {%- if gift_card.product.featured_image -%}{{ gift_card.product.featured_image | image_url: width: 600 | image_tag: widths: '300, 600', sizes: '300px', alt: gift_card.product.title }}{%- endif -%}
+      <p class="h3">{{ 'pages.gift_card_balance' | t }}: {{ gift_card.balance | money }}</p>
+      <p>{{ 'pages.gift_card_code' | t }}: <strong>{{ gift_card.code | format_code }}</strong></p>
+      <a class="btn btn--primary" href="{{ shop.url }}">{{ 'pages.gift_card_use' | t }}</a>
+    </main>
+  </body>
+</html>

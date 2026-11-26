@@ -1,0 +1,102 @@
+<section class="promo reveal" style="--promo-bg: {{ section.settings.bg }}; --promo-text: {{ section.settings.text_color }}; --promo-h: {{ section.settings.height }}px;">
+  {%- if section.settings.image != blank -%}
+    <div class="promo__media">{{ section.settings.image | image_url: width: 2200 | image_tag: widths: '800, 1200, 1600, 2200', sizes: '100vw', loading: 'lazy', class: 'promo__img', alt: section.settings.image.alt }}</div>
+  {%- endif -%}
+  <div class="promo__inner container promo__inner--{{ section.settings.align }}">
+    {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="h1">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<p class="promo__text">{{ section.settings.text }}</p>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="btn btn--accent" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Banner promocional",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen de fondo (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Texto pequeño superior",
+      "default": "Temporada"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Ofertas de temporada"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Texto",
+      "default": "Aprovechá los descuentos por tiempo limitado."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto del botón",
+      "default": "Ver ofertas"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Enlace del botón"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alineación",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Izquierda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        },
+        {
+          "value": "right",
+          "label": "Derecha"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Altura",
+      "min": 240,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Color de fondo",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color del texto",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner promocional"
+    }
+  ]
+}
+{% endschema %}

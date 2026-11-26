@@ -1,0 +1,18 @@
+<section class="section container container--narrow auth">
+  <h1 class="h2">{{ 'customer.register_title' | t }}</h1>
+  {%- form 'create_customer', novalidate: 'novalidate', class: 'form' -%}
+    {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="field"><label for="RegFirst">{{ 'customer.first_name' | t }}</label><input class="field__input" type="text" name="customer[first_name]" id="RegFirst" autocomplete="given-name"></div>
+    <div class="field"><label for="RegLast">{{ 'customer.last_name' | t }}</label><input class="field__input" type="text" name="customer[last_name]" id="RegLast" autocomplete="family-name"></div>
+    <div class="field"><label for="RegEmail">{{ 'customer.email' | t }}</label><input class="field__input" type="email" name="customer[email]" id="RegEmail" autocomplete="email" required></div>
+    <div class="field"><label for="RegPassword">{{ 'customer.password' | t }}</label><input class="field__input" type="password" name="customer[password]" id="RegPassword" autocomplete="new-password" required></div>
+    <button class="btn btn--primary btn--block" type="submit">{{ 'customer.create_account' | t }}</button>
+  {%- endform -%}
+  <p class="muted">{{ 'customer.has_account' | t }} <a class="link-underline" href="{{ routes.account_login_url }}">{{ 'customer.login_cta' | t }}</a></p>
+</section>
+{% schema %}
+{
+  "name": "Crear cuenta",
+  "settings": []
+}
+{% endschema %}

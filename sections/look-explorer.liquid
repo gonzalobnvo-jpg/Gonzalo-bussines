@@ -1,0 +1,301 @@
+{%- liquid
+  assign looks = section.blocks
+-%}
+<section class="looks section--flush" data-looks data-state="browse" id="looks-{{ section.id }}">
+  <div class="looks__layout">
+    <div class="looks__main">
+      <header class="looks__head">
+        {%- if section.settings.heading != blank -%}<h2 class="looks__title">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.subheading != blank -%}<p class="looks__sub">{{ section.settings.subheading }}</p>{%- endif -%}
+      </header>
+
+      <div class="looks__browse" data-browse>
+        <div class="looks__row" data-row role="list">
+          {%- for block in looks -%}
+            {%- assign label = block.settings.name | default: 'Look' -%}
+            {%- assign ld = 'lazy' -%}
+            {%- if forloop.index0 < 3 -%}{%- assign ld = 'eager' -%}{%- endif -%}
+            <button type="button" class="look" role="listitem" data-look-open="{{ forloop.index0 }}" style="--d: 0" aria-label="{{ 'looks.open_look' | t: name: label }}" {{ block.shopify_attributes }}>
+              <span class="look__figure">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 20vw, 45vw', loading: ld, class: 'look__img', alt: block.settings.image.alt | default: label }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'look__img look__placeholder' }}
+                {%- endif -%}
+              </span>
+              <span class="look__shadow" aria-hidden="true"></span>
+              <span class="look__label"><span class="look__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span> {{ label }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+        <div class="looks__controls">
+          <button type="button" class="icon-btn" data-row-prev aria-label="{{ 'looks.previous_look' | t }}">{% render 'icon', name: 'arrow-left', size: 22 %}</button>
+          <div class="looks__progress" data-progress aria-hidden="true">
+            {%- for block in looks -%}<span class="looks__tick" data-tick></span>{%- endfor -%}
+          </div>
+          <p class="looks__hint">{{ 'looks.tap_hint' | t }}</p>
+          <button type="button" class="icon-btn" data-row-next aria-label="{{ 'looks.next_look' | t }}">{% render 'icon', name: 'arrow-right', size: 22 %}</button>
+        </div>
+      </div>
+
+      <div class="looks__stage" data-stage aria-hidden="true">
+        {%- for block in looks -%}
+          {%- assign label = block.settings.name | default: 'Look' -%}
+          <div class="stage" data-stage-look="{{ forloop.index0 }}">
+            <div class="stage__bar">
+              <p class="stage__title"><span class="stage__kicker">{{ 'looks.look_number' | t: number: forloop.index }}</span>{{ label }}</p>
+              <button type="button" class="stage__close" data-look-close aria-label="{{ 'looks.close_look' | t }}">{% render 'icon', name: 'close', size: 18 %}</button>
+            </div>
+            <div class="stage__canvas">
+              <div class="stage__figure" {% if block.settings.image != blank %}style="--ar: {{ block.settings.image.aspect_ratio }}"{% endif %}>
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1400 | image_tag: widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', class: 'stage__img', alt: block.settings.image.alt | default: label }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'stage__img look__placeholder' }}
+                {%- endif -%}
+                {%- for i in (1..4) -%}
+                  {%- assign pk = 'product_' | append: i -%}
+                  {%- assign xk = 'hotspot_' | append: i | append: '_x' -%}
+                  {%- assign yk = 'hotspot_' | append: i | append: '_y' -%}
+                  {%- assign prod = block.settings[pk] -%}
+                  {%- if prod != blank -%}
+                    <button type="button" class="hotspot" data-hotspot="{{ forloop.index }}" style="left: {{ block.settings[xk] }}%; top: {{ block.settings[yk] }}%" aria-label="{{ prod.title | escape }}">
+                      <span class="hotspot__dot">{{ forloop.index }}</span>
+                      <span class="hotspot__tip">{{ prod.title }}</span>
+                    </button>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+            <p class="stage__hint">{{ 'looks.tap_hint' | t }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <aside class="looks__panel" data-panel aria-label="{{ 'looks.in_this_look' | t }}">
+      <div class="panel__head">
+        <h3 class="panel__title">{{ 'looks.in_this_look' | t }}</h3>
+        <span class="panel__count" data-panel-count></span>
+      </div>
+      <p class="panel__empty" data-panel-empty>{{ 'looks.choose_look' | t }}</p>
+      {%- for block in looks -%}
+        {%- assign count = 0 -%}
+        {%- for i in (1..4) -%}
+          {%- assign pk = 'product_' | append: i -%}
+          {%- if block.settings[pk] != blank -%}{%- assign count = count | plus: 1 -%}{%- endif -%}
+        {%- endfor -%}
+        <div class="panel-look" data-panel-look="{{ forloop.index0 }}" data-count="{{ 'looks.pieces' | t: count: count }}" data-look-name="{{ block.settings.name | escape }}">
+          {%- if count == 0 -%}
+            <p class="panel__empty is-visible">{%- if request.design_mode -%}{{ 'looks.empty_editor' | t }}{%- endif -%}</p>
+          {%- endif -%}
+          <div class="panel-look__list">
+            {%- assign n = 0 -%}
+            {%- for i in (1..4) -%}
+              {%- assign pk = 'product_' | append: i -%}
+              {%- assign prod = block.settings[pk] -%}
+              {%- if prod != blank -%}
+                {%- assign n = n | plus: 1 -%}
+                {% render 'look-product', product: prod, number: i, uid: block.id %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if count > 1 -%}
+            <div class="panel-look__foot">
+              <div class="panel-look__total">
+                <span>{{ 'looks.complete_look' | t }}</span>
+                <span class="panel-look__prices"><s data-total-compare hidden></s> <strong data-total></strong></span>
+              </div>
+              {%- if section.settings.bundle_note != blank -%}<p class="panel-look__note">{{ section.settings.bundle_note }}</p>{%- endif -%}
+              <p class="pform__error" data-look-error role="alert" hidden></p>
+              <button type="button" class="btn btn--primary btn--block" data-add-look>{{ 'looks.add_full_look' | t }} {% render 'icon', name: 'arrow-right', size: 18 %}</button>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </aside>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Looks interactivos (hero)",
+  "tag": "section",
+  "class": "section-looks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Elegí tu look."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "Looks armados de pies a cabeza. Tocá uno para ver las prendas."
+    },
+    {
+      "type": "text",
+      "id": "bundle_note",
+      "label": "Nota debajo del total (opcional)",
+      "info": "Ej: «Llevando el look completo tenés 10% OFF». Solo informativo: creá el descuento real en Descuentos de Shopify."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre del look",
+          "default": "Look"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto del modelo",
+          "info": "Ideal: modelo de cuerpo entero, sobre fondo blanco o recortado (PNG/WebP sin fondo). Proporción vertical."
+        },
+        {
+          "type": "header",
+          "content": "Prenda 1"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Producto 1"
+        },
+        {
+          "type": "range",
+          "id": "hotspot_1_x",
+          "label": "Punto 1: posición horizontal",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "hotspot_1_y",
+          "label": "Punto 1: posición vertical",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 15
+        },
+        {
+          "type": "header",
+          "content": "Prenda 2"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Producto 2"
+        },
+        {
+          "type": "range",
+          "id": "hotspot_2_x",
+          "label": "Punto 2: posición horizontal",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "hotspot_2_y",
+          "label": "Punto 2: posición vertical",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 37
+        },
+        {
+          "type": "header",
+          "content": "Prenda 3"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Producto 3"
+        },
+        {
+          "type": "range",
+          "id": "hotspot_3_x",
+          "label": "Punto 3: posición horizontal",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "hotspot_3_y",
+          "label": "Punto 3: posición vertical",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 59
+        },
+        {
+          "type": "header",
+          "content": "Prenda 4"
+        },
+        {
+          "type": "product",
+          "id": "product_4",
+          "label": "Producto 4"
+        },
+        {
+          "type": "range",
+          "id": "hotspot_4_x",
+          "label": "Punto 4: posición horizontal",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "hotspot_4_y",
+          "label": "Punto 4: posición vertical",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 81
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Looks interactivos (hero)",
+      "blocks": [
+        {
+          "type": "look"
+        },
+        {
+          "type": "look"
+        },
+        {
+          "type": "look"
+        },
+        {
+          "type": "look"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

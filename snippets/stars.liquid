@@ -1,0 +1,8 @@
+{%- comment -%} Uso: {% render 'stars', rating: 4.5, max: 5, count: 12 %} {%- endcomment -%}
+{%- assign max = max | default: 5 -%}
+{%- assign pct = rating | times: 100.0 | divided_by: max -%}
+<span class="stars" role="img" aria-label="{{ 'reviews.average' | t: rating: rating, max: max }}">
+  <span class="stars__base" aria-hidden="true">★★★★★</span>
+  <span class="stars__fill" aria-hidden="true" style="width: {{ pct }}%">★★★★★</span>
+</span>
+{%- if count != blank -%}<span class="stars__count">({{ count }})</span>{%- endif -%}

@@ -1,0 +1,191 @@
+{
+  "sections": {
+    "looks": {
+      "type": "look-explorer",
+      "blocks": {
+        "look1": {
+          "type": "look",
+          "settings": {
+            "name": "Look 1"
+          }
+        },
+        "look2": {
+          "type": "look",
+          "settings": {
+            "name": "Look 2"
+          }
+        },
+        "look3": {
+          "type": "look",
+          "settings": {
+            "name": "Look 3"
+          }
+        },
+        "look4": {
+          "type": "look",
+          "settings": {
+            "name": "Look 4"
+          }
+        }
+      },
+      "block_order": [
+        "look1",
+        "look2",
+        "look3",
+        "look4"
+      ],
+      "settings": {
+        "heading": "Elegí tu look.",
+        "subheading": "Looks armados de pies a cabeza. Tocá uno para ver las prendas."
+      }
+    },
+    "new_arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "kicker": "Nueva colección",
+        "heading": "Lo nuevo",
+        "products_count": 4,
+        "columns_desktop": "4",
+        "show_view_all": true,
+        "view_all_label": "Ver todo"
+      }
+    },
+    "collections": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "title": "Nueva colección"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "title": "Más vendidos"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "title": "Mujeres"
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "title": "Hombres"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "kicker": "Explorá",
+        "heading": "Colecciones"
+      }
+    },
+    "editorial": {
+      "type": "editorial",
+      "settings": {
+        "layout": "left",
+        "kicker": "Nuestra historia",
+        "heading": "Entrená con estilo",
+        "text": "<p>Contá acá la filosofía de la marca, qué la hace distinta y cómo querés que se sienta quien la usa.</p>",
+        "button_label": "Conocé más"
+      }
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "kicker": "Favoritos",
+        "heading": "Más vendidos",
+        "products_count": 8,
+        "columns_desktop": "4",
+        "show_view_all": true,
+        "view_all_label": "Ver todo"
+      }
+    },
+    "promo": {
+      "type": "promo-banner",
+      "settings": {
+        "kicker": "Temporada",
+        "heading": "Ofertas de temporada",
+        "text": "Aprovechá los descuentos por tiempo limitado.",
+        "button_label": "Ver ofertas"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "kicker": "Clientes",
+        "heading": "Opiniones de clientes"
+      }
+    },
+    "social": {
+      "type": "social-feed",
+      "blocks": {
+        "s1": {
+          "type": "image",
+          "settings": {}
+        },
+        "s2": {
+          "type": "image",
+          "settings": {}
+        },
+        "s3": {
+          "type": "image",
+          "settings": {}
+        },
+        "s4": {
+          "type": "image",
+          "settings": {}
+        },
+        "s5": {
+          "type": "image",
+          "settings": {}
+        },
+        "s6": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "settings": {
+        "kicker": "Seguinos",
+        "heading": "En redes",
+        "handle": ""
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "kicker": "Comunidad",
+        "heading": "Sumate a la comunidad",
+        "text": "Recibí lanzamientos, ofertas y novedades antes que nadie."
+      }
+    }
+  },
+  "order": [
+    "looks",
+    "new_arrivals",
+    "collections",
+    "editorial",
+    "best_sellers",
+    "promo",
+    "reviews",
+    "social",
+    "newsletter"
+  ]
+}

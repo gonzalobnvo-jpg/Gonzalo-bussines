@@ -1,0 +1,36 @@
+{%- if predictive_search.performed -%}
+  {%- assign products = predictive_search.resources.products -%}
+  {%- assign collections_r = predictive_search.resources.collections -%}
+  {%- assign queries = predictive_search.resources.queries -%}
+  {%- if products.size == 0 and collections_r.size == 0 and queries.size == 0 -%}
+    <p class="muted search-empty">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+  {%- else -%}
+    {%- if queries.size > 0 -%}
+      <div class="ps__group"><h3 class="kicker">{{ 'search.suggestions' | t }}</h3>
+        <ul class="ps__list">{%- for q in queries -%}<li><a href="{{ q.url }}">{{ q.styled_text }}</a></li>{%- endfor -%}</ul></div>
+    {%- endif -%}
+    {%- if collections_r.size > 0 -%}
+      <div class="ps__group"><h3 class="kicker">{{ 'search.collections' | t }}</h3>
+        <ul class="ps__list">{%- for c in collections_r -%}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}</ul></div>
+    {%- endif -%}
+    {%- if products.size > 0 -%}
+      <div class="ps__group ps__group--products"><h3 class="kicker">{{ 'search.products' | t }}</h3>
+        <ul class="ps__products">
+          {%- for p in products -%}
+            <li><a class="ps__item" href="{{ p.url }}">
+              <span class="ps__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '64px', loading: 'lazy', alt: '' }}{%- endif -%}</span>
+              <span class="ps__text"><strong>{{ p.title }}</strong>{% render 'price', product: p %}</span>
+            </a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    <a class="btn btn--ghost btn--block" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product,page,article">{{ 'search.view_all_results' | t }}</a>
+  {%- endif -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Búsqueda predictiva",
+  "settings": []
+}
+{% endschema %}

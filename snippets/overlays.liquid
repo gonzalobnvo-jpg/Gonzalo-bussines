@@ -1,0 +1,21 @@
+{%- comment -%} Ventanas globales: vista rápida y guía de talles {%- endcomment -%}
+<div class="overlay overlay--modal" id="QuickViewModal" data-overlay hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view' | t }}">
+  <div class="overlay__backdrop" data-close></div>
+  <div class="modal">
+    <button type="button" class="icon-btn modal__close" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    <div class="modal__body" data-quick-view-content><div class="spinner" role="status"><span class="visually-hidden">{{ 'general.loading' | t }}</span></div></div>
+  </div>
+</div>
+
+{%- if settings.size_guide_page != blank -%}
+  <div class="overlay overlay--modal" id="SizeGuideModal" data-overlay hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'products.size_guide' | t }}">
+    <div class="overlay__backdrop" data-close></div>
+    <div class="modal modal--wide">
+      <button type="button" class="icon-btn modal__close" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      <div class="modal__body rte">
+        <h2 class="h3">{{ settings.size_guide_page.title }}</h2>
+        {{ settings.size_guide_page.content }}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

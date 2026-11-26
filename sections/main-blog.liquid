@@ -1,0 +1,23 @@
+<section class="section container">
+  <h1 class="h1 page-title">{{ blog.title }}</h1>
+  {%- paginate blog.articles by 9 -%}
+    {%- if blog.articles.size == 0 -%}<p class="muted">{{ 'pages.blog_empty' | t }}</p>{%- endif -%}
+    <div class="grid grid--cols-3 grid--articles">
+      {%- for article in blog.articles -%}
+        <a class="article-card" href="{{ article.url }}">
+          <span class="article-card__media">{%- if article.image -%}{{ article.image | image_url: width: 800 | image_tag: widths: '400, 600, 800', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: article.image.alt | default: article.title }}{%- else -%}{{ 'image' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}</span>
+          <span class="muted small">{{ article.published_at | time_tag: '%d/%m/%Y' }}</span>
+          <strong class="h4">{{ article.title }}</strong>
+          <span class="muted">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{
+  "name": "Blog",
+  "settings": []
+}
+{% endschema %}

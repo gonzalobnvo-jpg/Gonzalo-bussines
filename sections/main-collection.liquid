@@ -1,0 +1,168 @@
+{%- paginate collection.products by section.settings.products_per_page -%}
+<div data-collection-root data-section-id="{{ section.id }}">
+  {%- if section.settings.show_banner -%}
+    <header class="collection-hero{% if collection.image %} has-image{% endif %}">
+      {%- if collection.image -%}
+        <div class="collection-hero__media">{{ collection.image | image_url: width: 2200 | image_tag: widths: '800, 1200, 1600, 2200', sizes: '100vw', loading: 'eager', alt: collection.image.alt | default: collection.title }}</div>
+      {%- endif -%}
+      <div class="collection-hero__inner container">
+        <h1 class="h1">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}<div class="rte collection-hero__desc">{{ collection.description }}</div>{%- endif -%}
+      </div>
+    </header>
+  {%- endif -%}
+
+  <div class="container collection">
+    <div data-collection-meta>
+    <div class="toolbar">
+      <button type="button" class="btn btn--ghost btn--sm" data-open="#FiltersDrawer">{% render 'icon', name: 'filter', size: 18 %} {{ 'collection.filter' | t }}
+        {%- if collection.filters != empty -%}{%- assign active_n = 0 -%}{%- for f in collection.filters -%}{%- assign active_n = active_n | plus: f.active_values.size -%}{%- if f.type == 'price_range' and f.min_value.value or f.max_value.value -%}{%- assign active_n = active_n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if active_n > 0 -%}<span class="toolbar__badge">{{ active_n }}</span>{%- endif -%}{%- endif -%}
+      </button>
+      <p class="toolbar__count">{{ 'collection.products_count' | t: count: collection.products_count }}</p>
+      <div class="toolbar__sort">
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        <label for="SortBy-{{ section.id }}">{{ 'collection.sort_by' | t }}</label>
+        <select id="SortBy-{{ section.id }}" class="select" name="sort_by" form="FiltersForm" data-filter-sort>
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+
+    {%- comment -%} filtros activos {%- endcomment -%}
+    {%- assign has_active = false -%}
+    {%- for f in collection.filters -%}{%- if f.active_values.size > 0 or f.min_value.value or f.max_value.value -%}{%- assign has_active = true -%}{%- endif -%}{%- endfor -%}
+    {%- if has_active -%}
+      <ul class="chips">
+        {%- for f in collection.filters -%}
+          {%- if f.type == 'price_range' -%}
+            {%- if f.min_value.value or f.max_value.value -%}
+              <li><a class="chip" href="{{ f.url_to_remove }}">{{ f.label }}: {{ f.min_value.value | default: 0 | money }} – {{ f.max_value.value | default: f.range_max | money }} {% render 'icon', name: 'close', size: 12 %}</a></li>
+            {%- endif -%}
+          {%- else -%}
+            {%- for v in f.active_values -%}
+              <li><a class="chip" href="{{ v.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t: filter: v.label }}">{{ v.label }} {% render 'icon', name: 'close', size: 12 %}</a></li>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <li><a class="link-underline small" href="{{ collection.url }}?sort_by={{ sort_by }}">{{ 'collection.clear_all' | t }}</a></li>
+      </ul>
+    {%- endif -%}
+
+    </div>
+
+    <div data-collection-results>
+      {%- if collection.products.size > 0 -%}
+        <div class="grid grid--products grid--cols-{{ section.settings.columns_desktop }}">
+          {%- for product in collection.products -%}
+            {%- assign eager_flag = false -%}
+            {%- if forloop.index0 < 4 -%}{%- assign eager_flag = true -%}{%- endif -%}
+            <div class="grid__item">{% render 'product-card', product: product, eager: eager_flag %}</div>
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty-state">
+          <p class="h3">{{ 'collection.empty' | t }}</p>
+          <a class="btn btn--primary" href="{{ collection.url }}">{{ 'collection.empty_cta' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<div class="overlay overlay--left" id="FiltersDrawer" data-overlay hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'collection.filters' | t }}">
+  <div class="overlay__backdrop" data-close></div>
+  <div class="drawer drawer--left">
+    <div class="drawer__head">
+      <span class="drawer__title">{{ 'collection.filters' | t }}</span>
+      <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <form id="FiltersForm" class="filters" data-filters-form action="{{ collection.url }}" method="get">
+      <div class="drawer__body" data-filters-body>
+        {%- for filter in collection.filters -%}
+          <details class="filter" {% if forloop.first or filter.active_values.size > 0 %}open{% endif %}>
+            <summary>{{ filter.label }}{% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+            <div class="filter__body">
+              {%- case filter.type -%}
+                {%- when 'list' or 'boolean' -%}
+                  {%- assign fl = filter.label | downcase -%}
+                  {%- assign is_color_filter = false -%}
+                  {%- if fl contains 'color' -%}{%- assign is_color_filter = true -%}{%- endif -%}
+                  <ul class="filter__list{% if is_color_filter %} filter__list--color{% endif %}">
+                    {%- for value in filter.values -%}
+                      <li>
+                        <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                          <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          {%- if is_color_filter -%}<span class="swatch" style="{% render 'swatch', value: value.label %}"></span>{%- endif -%}
+                          <span>{{ value.label }}</span> <span class="muted">({{ value.count }})</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- when 'price_range' -%}
+                  <div class="price-range">
+                    <label>{{ 'collection.price_from' | t }}
+                      <input class="field__input" type="number" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric" placeholder="0">
+                    </label>
+                    <label>{{ 'collection.price_to' | t }}
+                      <input class="field__input" type="number" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric" placeholder="{{ filter.range_max | divided_by: 100 }}">
+                    </label>
+                  </div>
+                  <p class="muted small">{{ 'collection.max_price' | t: price: filter.range_max | money }}</p>
+              {%- endcase -%}
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+      <div class="drawer__foot">
+        <button type="submit" class="btn btn--primary btn--block" data-close>{{ 'collection.apply' | t }}</button>
+        <a class="btn btn--ghost btn--block" href="{{ collection.url }}?sort_by={{ sort_by }}">{{ 'collection.clear_all' | t }}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "Colección",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "Mostrar banner con título e imagen de la colección",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Productos por página",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columnas en escritorio",
+      "default": "4",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Los filtros por talle y color se activan desde la app gratuita «Shopify Search & Discovery» (Filtros → Agregar filtro → Opción de producto: Talle / Color)."
+    }
+  ]
+}
+{% endschema %}

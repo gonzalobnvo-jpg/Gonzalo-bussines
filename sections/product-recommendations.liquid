@@ -1,0 +1,32 @@
+<section class="section container recs" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.count }}&intent=related">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <header class="section__head"><h2 class="h2">{{ section.settings.heading }}</h2></header>
+    <div class="grid grid--products grid--cols-4">
+      {%- for product in recommendations.products -%}
+        <div class="grid__item">{% render 'product-card', product: product %}</div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Productos relacionados",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "También te puede gustar"
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "Cantidad",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

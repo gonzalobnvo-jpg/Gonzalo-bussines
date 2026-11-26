@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "banner": {
+      "type": "image-banner",
+      "settings": {
+        "kicker": "Nosotros",
+        "heading": "Sobre nosotros",
+        "height": 360,
+        "overlay": 25
+      }
+    },
+    "story": {
+      "type": "editorial",
+      "settings": {
+        "layout": "left",
+        "kicker": "Nuestra historia",
+        "heading": "Quiénes somos",
+        "text": "<p>Contá acá cómo nació la marca y qué la mueve.</p>",
+        "button_label": ""
+      }
+    },
+    "text": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Nuestros valores",
+        "text": "<p>Escribí acá lo que te diferencia.</p>",
+        "align": "center"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "story",
+    "text"
+  ]
+}

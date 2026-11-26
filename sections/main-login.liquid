@@ -1,0 +1,30 @@
+<section class="section container container--narrow auth">
+  <div id="login">
+    <h1 class="h2">{{ 'customer.login_title' | t }}</h1>
+    {%- form 'customer_login', novalidate: 'novalidate', class: 'form' -%}
+      {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label for="CustomerEmail">{{ 'customer.email' | t }}</label><input class="field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required></div>
+      <div class="field"><label for="CustomerPassword">{{ 'customer.password' | t }}</label><input class="field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required></div>
+      <a class="link-underline small" href="#recover" data-toggle-recover>{{ 'customer.forgot_password' | t }}</a>
+      <button class="btn btn--primary btn--block" type="submit">{{ 'customer.login_cta' | t }}</button>
+    {%- endform -%}
+    <p class="muted">{{ 'customer.no_account' | t }} <a class="link-underline" href="{{ routes.account_register_url }}">{{ 'customer.create_account' | t }}</a></p>
+  </div>
+  <div id="recover" hidden>
+    <h2 class="h2">{{ 'customer.recover_title' | t }}</h2>
+    <p class="muted">{{ 'customer.recover_text' | t }}</p>
+    {%- form 'recover_customer_password', class: 'form' -%}
+      {%- if form.posted_successfully? -%}<p class="form-success" role="status" data-recover-posted>{{ 'customer.recover_success' | t }}</p>{%- endif -%}
+      {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label for="RecoverEmail">{{ 'customer.email' | t }}</label><input class="field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" required></div>
+      <button class="btn btn--primary btn--block" type="submit">{{ 'customer.recover_cta' | t }}</button>
+    {%- endform -%}
+    <a class="link-underline" href="#login" data-toggle-recover>{{ 'general.back' | t }}</a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ingresar",
+  "settings": []
+}
+{% endschema %}

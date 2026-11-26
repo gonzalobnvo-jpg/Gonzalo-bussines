@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "heading": "Contactanos",
+        "details": "<p>Escribinos y te respondemos a la brevedad.</p>",
+        "hours": "<p>Lunes a viernes de 9 a 18 h.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

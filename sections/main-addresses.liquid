@@ -1,0 +1,63 @@
+<section class="section container account" data-address-section>
+  <header class="section__head"><h1 class="h2">{{ 'customer.addresses' | t }}</h1><a class="link-underline" href="{{ routes.account_url }}">{{ 'customer.back_to_account' | t }}</a></header>
+  {%- paginate customer.addresses by 10 -%}
+    {%- if customer.addresses.size == 0 -%}<p class="muted">{{ 'customer.no_addresses' | t }}</p>{%- endif -%}
+    <ul class="addr-list">
+      {%- for address in customer.addresses -%}
+        <li class="addr">
+          {%- if address == customer.default_address -%}<p class="kicker">{{ 'customer.default_address' | t }}</p>{%- endif -%}
+          {{ address | format_address }}
+          <details class="acc"><summary>{{ 'customer.edit' | t }}{% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+            <div class="acc__body">
+              {%- form 'customer_address', address, class: 'form' -%}
+                {%- assign addr = address -%}{%- assign pfx = 'Edit' | append: address.id -%}
+                
+<div class="field"><label for="{{ pfx }}First">{{ 'customer.first_name' | t }}</label><input class="field__input" id="{{ pfx }}First" type="text" name="address[first_name]" value="{{ addr.first_name }}" autocomplete="given-name"></div>
+<div class="field"><label for="{{ pfx }}Last">{{ 'customer.last_name' | t }}</label><input class="field__input" id="{{ pfx }}Last" type="text" name="address[last_name]" value="{{ addr.last_name }}" autocomplete="family-name"></div>
+<div class="field"><label for="{{ pfx }}Company">{{ 'customer.company' | t }}</label><input class="field__input" id="{{ pfx }}Company" type="text" name="address[company]" value="{{ addr.company }}"></div>
+<div class="field"><label for="{{ pfx }}A1">{{ 'customer.address1' | t }}</label><input class="field__input" id="{{ pfx }}A1" type="text" name="address[address1]" value="{{ addr.address1 }}" autocomplete="address-line1"></div>
+<div class="field"><label for="{{ pfx }}A2">{{ 'customer.address2' | t }}</label><input class="field__input" id="{{ pfx }}A2" type="text" name="address[address2]" value="{{ addr.address2 }}" autocomplete="address-line2"></div>
+<div class="field"><label for="{{ pfx }}City">{{ 'customer.city' | t }}</label><input class="field__input" id="{{ pfx }}City" type="text" name="address[city]" value="{{ addr.city }}" autocomplete="address-level2"></div>
+<div class="field"><label for="{{ pfx }}Country">{{ 'customer.country' | t }}</label><select class="select" id="{{ pfx }}Country" name="address[country]" data-default="{{ addr.country }}">{{ all_country_option_tags }}</select></div>
+<div class="field"><label for="{{ pfx }}Prov">{{ 'customer.province' | t }}</label><select class="select" id="{{ pfx }}Prov" name="address[province]" data-default="{{ addr.province }}"></select></div>
+<div class="field"><label for="{{ pfx }}Zip">{{ 'customer.zip' | t }}</label><input class="field__input" id="{{ pfx }}Zip" type="text" name="address[zip]" value="{{ addr.zip }}" autocomplete="postal-code"></div>
+<div class="field"><label for="{{ pfx }}Phone">{{ 'customer.phone' | t }}</label><input class="field__input" id="{{ pfx }}Phone" type="tel" name="address[phone]" value="{{ addr.phone }}" autocomplete="tel"></div>
+<label class="check"><input type="checkbox" name="address[default]" value="1" {% if addr.default %}checked{% endif %}><span>{{ 'customer.set_default' | t }}</span></label>
+
+                <button class="btn btn--primary" type="submit">{{ 'customer.save' | t }}</button>
+              {%- endform -%}
+              {%- form 'customer_address', address -%}<input type="hidden" name="_method" value="delete"><button type="submit" class="link-underline" data-confirm-delete>{{ 'customer.delete' | t }}</button>{%- endform -%}
+            </div>
+          </details>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+  <h2 class="h4">{{ 'customer.add_address' | t }}</h2>
+  <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+  <script src="{{ 'customer_area.js' | shopify_asset_url }}" defer></script>
+  {%- form 'customer_address', customer.new_address, class: 'form' -%}
+    {%- assign addr = form -%}{%- assign pfx = 'New' -%}
+    
+<div class="field"><label for="{{ pfx }}First">{{ 'customer.first_name' | t }}</label><input class="field__input" id="{{ pfx }}First" type="text" name="address[first_name]" value="{{ addr.first_name }}" autocomplete="given-name"></div>
+<div class="field"><label for="{{ pfx }}Last">{{ 'customer.last_name' | t }}</label><input class="field__input" id="{{ pfx }}Last" type="text" name="address[last_name]" value="{{ addr.last_name }}" autocomplete="family-name"></div>
+<div class="field"><label for="{{ pfx }}Company">{{ 'customer.company' | t }}</label><input class="field__input" id="{{ pfx }}Company" type="text" name="address[company]" value="{{ addr.company }}"></div>
+<div class="field"><label for="{{ pfx }}A1">{{ 'customer.address1' | t }}</label><input class="field__input" id="{{ pfx }}A1" type="text" name="address[address1]" value="{{ addr.address1 }}" autocomplete="address-line1"></div>
+<div class="field"><label for="{{ pfx }}A2">{{ 'customer.address2' | t }}</label><input class="field__input" id="{{ pfx }}A2" type="text" name="address[address2]" value="{{ addr.address2 }}" autocomplete="address-line2"></div>
+<div class="field"><label for="{{ pfx }}City">{{ 'customer.city' | t }}</label><input class="field__input" id="{{ pfx }}City" type="text" name="address[city]" value="{{ addr.city }}" autocomplete="address-level2"></div>
+<div class="field"><label for="{{ pfx }}Country">{{ 'customer.country' | t }}</label><select class="select" id="{{ pfx }}Country" name="address[country]" data-default="{{ addr.country }}">{{ all_country_option_tags }}</select></div>
+<div class="field"><label for="{{ pfx }}Prov">{{ 'customer.province' | t }}</label><select class="select" id="{{ pfx }}Prov" name="address[province]" data-default="{{ addr.province }}"></select></div>
+<div class="field"><label for="{{ pfx }}Zip">{{ 'customer.zip' | t }}</label><input class="field__input" id="{{ pfx }}Zip" type="text" name="address[zip]" value="{{ addr.zip }}" autocomplete="postal-code"></div>
+<div class="field"><label for="{{ pfx }}Phone">{{ 'customer.phone' | t }}</label><input class="field__input" id="{{ pfx }}Phone" type="tel" name="address[phone]" value="{{ addr.phone }}" autocomplete="tel"></div>
+<label class="check"><input type="checkbox" name="address[default]" value="1" {% if addr.default %}checked{% endif %}><span>{{ 'customer.set_default' | t }}</span></label>
+
+    <button class="btn btn--primary" type="submit">{{ 'customer.add_address' | t }}</button>
+  {%- endform -%}
+</section>
+{% schema %}
+{
+  "name": "Direcciones",
+  "settings": []
+}
+{% endschema %}

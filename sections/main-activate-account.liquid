@@ -1,0 +1,16 @@
+<section class="section container container--narrow auth">
+  <h1 class="h2">{{ 'customer.activate_title' | t }}</h1>
+  {%- form 'activate_customer_password', class: 'form' -%}
+    {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="field"><label for="AcPass">{{ 'customer.password' | t }}</label><input class="field__input" type="password" name="customer[password]" id="AcPass" autocomplete="new-password" required></div>
+    <div class="field"><label for="AcConf">{{ 'customer.reset_confirm' | t }}</label><input class="field__input" type="password" name="customer[password_confirmation]" id="AcConf" autocomplete="new-password" required></div>
+    <button class="btn btn--primary btn--block" type="submit" name="action" value="submit">{{ 'customer.activate_cta' | t }}</button>
+    <button class="btn btn--ghost btn--block" type="submit" name="action" value="decline">{{ 'customer.decline' | t }}</button>
+  {%- endform -%}
+</section>
+{% schema %}
+{
+  "name": "Activar cuenta",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+<section class="section container account">
+  <h1 class="h2">{{ 'customer.order' | t }} {{ order.name }}</h1>
+  <p class="muted">{{ order.created_at | time_tag: '%d/%m/%Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{{ 'cart.product' | t }}</th><th>{{ 'customer.sku' | t }}</th><th>{{ 'customer.quantity' | t }}</th><th>{{ 'cart.total' | t }}</th></tr></thead>
+    <tbody>
+      {%- for line in order.line_items -%}
+        <tr><td>{{ line.title }}</td><td>{{ line.sku }}</td><td>{{ line.quantity }}</td><td>{{ line.final_line_price | money }}</td></tr>
+      {%- endfor -%}
+    </tbody>
+    <tfoot>
+      <tr><th colspan="3" scope="row">{{ 'customer.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+      {%- for sl in order.shipping_methods -%}<tr><th colspan="3" scope="row">{{ 'customer.shipping' | t }} ({{ sl.title }})</th><td>{{ sl.price | money }}</td></tr>{%- endfor -%}
+      <tr><th colspan="3" scope="row">{{ 'customer.total' | t }}</th><td><strong>{{ order.total_price | money }}</strong></td></tr>
+    </tfoot>
+  </table></div>
+  <div class="account__grid">
+    <div><h2 class="h4">{{ 'customer.shipping_address' | t }}</h2>{{ order.shipping_address | format_address }}</div>
+    <div><h2 class="h4">{{ 'customer.billing_address' | t }}</h2>{{ order.billing_address | format_address }}</div>
+  </div>
+  <a class="link-underline" href="{{ routes.account_url }}">{% render 'icon', name: 'arrow-left', size: 16 %} {{ 'customer.back_to_account' | t }}</a>
+</section>
+{% schema %}
+{
+  "name": "Pedido",
+  "settings": []
+}
+{% endschema %}

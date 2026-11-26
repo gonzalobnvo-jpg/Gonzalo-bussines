@@ -1,0 +1,18 @@
+{
+  "name": "Pie de página",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": { "type": "brand", "settings": { "show_logo": true, "text": "<p>Ropa deportiva pensada para acompañarte en cada entrenamiento.</p>" } },
+        "ayuda": { "type": "menu", "settings": { "heading": "Ayuda", "menu": "footer" } },
+        "contacto": { "type": "text", "settings": { "heading": "Contacto", "text": "<p>Escribinos desde la página de contacto.</p>" } },
+        "news": { "type": "newsletter", "settings": { "heading": "Novedades", "text": "Enterate primero de los lanzamientos y promociones." } }
+      },
+      "block_order": ["brand", "ayuda", "contacto", "news"],
+      "settings": { "show_payment": true }
+    }
+  },
+  "order": ["footer"]
+}

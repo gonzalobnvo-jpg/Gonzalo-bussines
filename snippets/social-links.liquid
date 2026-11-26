@@ -1,0 +1,10 @@
+<ul class="social" aria-label="{{ 'general.social' | t }}">
+  {%- assign nets = 'instagram,facebook,tiktok,whatsapp,youtube,pinterest' | split: ',' -%}
+  {%- for n in nets -%}
+    {%- assign key = 'social_' | append: n -%}
+    {%- assign url = settings[key] -%}
+    {%- if url != blank -%}
+      <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ n | capitalize }}">{% render 'icon', name: n, size: 20 %}<span class="visually-hidden">{{ 'general.opens_new_window' | t }}</span></a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

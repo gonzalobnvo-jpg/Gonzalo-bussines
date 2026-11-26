@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "form": {
+          "type": "form",
+          "settings": {
+            "show_buy_now": true
+          }
+        },
+        "sku": {
+          "type": "sku",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Descripción"
+          }
+        },
+        "materials": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Materiales y cuidados",
+            "use_materials_metafield": true,
+            "text": "<p>Consultá la composición y las indicaciones de lavado en la etiqueta de la prenda.</p>"
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Envíos",
+            "text": "<p>Envíos a todo el país. Los plazos y costos se calculan al finalizar la compra según tu código postal.</p>"
+          }
+        },
+        "returns": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Cambios y devoluciones",
+            "text": "<p>Contanos qué necesitás desde la página de contacto y te ayudamos con tu cambio.</p>"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "rating",
+        "price",
+        "form",
+        "sku",
+        "description",
+        "materials",
+        "shipping",
+        "returns",
+        "share"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "Opiniones de clientes"
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "También te puede gustar",
+        "count": 4
+      }
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Visto recientemente",
+        "count": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "recommendations",
+    "recently_viewed"
+  ]
+}

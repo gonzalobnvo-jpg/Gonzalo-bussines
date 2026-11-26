@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "main": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Hacen envíos a todo el país?",
+            "answer": "<p>Completá esta respuesta con la información real de tu negocio.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo elijo mi talle?",
+            "answer": "<p>Podés consultar la guía de talles en cada producto.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo hago un cambio o devolución?",
+            "answer": "<p>Escribinos desde la página de contacto y te guiamos paso a paso.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué medios de pago aceptan?",
+            "answer": "<p>Los medios de pago disponibles se muestran al finalizar la compra.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
