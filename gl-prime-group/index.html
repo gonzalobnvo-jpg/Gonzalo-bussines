@@ -2,259 +2,354 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GL Prime Group — Marketing y crecimiento para marcas que quieren dominar</title>
-<meta name="description" content="GL Prime Group es una agencia boutique de estrategia, marca y performance para negocios y marcas personales que buscan posicionarse en el nivel más alto.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GL Prime Group — Agencia de marketing y crecimiento digital</title>
+<meta name="description" content="GL Prime Group: redes sociales, contenido, publicidad y web para marcas, creadores y empresas que quieren dominar su sector. Atención directa y estándar de lujo.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="GL Prime Group — Marcas, elevadas.">
+<meta property="og:description" content="Redes sociales, contenido, publicidad y web con estándar de lujo.">
+<meta property="og:image" content="assets/logo-completo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="GL Prime Group">
-<meta property="og:description" content="Estrategia, marca y performance con estándar de élite.">
-<meta property="og:image" content="assets/logo-completo.jpg">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- ============ HEADER ============ -->
-<header class="header" id="top">
-  <nav class="nav" aria-label="Principal">
-    <a class="brand" href="#top" aria-label="GL Prime Group — inicio">
-      <img src="assets/emblema.jpg" width="44" height="44" alt="" class="brand__mark">
-      <span class="brand__name">GL <em>Prime</em> Group</span>
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="hdr">
+  <div class="hdr__bar">
+    <a href="#inicio" class="logo" aria-label="GL Prime Group, inicio">
+      <span class="logo__dot" aria-hidden="true"></span>
+      <span class="logo__word">GL PRIME</span>
     </a>
-    <ul class="nav__links" id="menu">
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__label">Menú</span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <ul>
+      <li><a href="#inicio" class="is-current">Inicio</a></li>
+      <li><a href="#sectores">Sectores</a></li>
       <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#metodo">Método</a></li>
-      <li><a href="#packs">Packs</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li class="nav__cta-mobile"><a class="btn btn--gold" href="#contacto">Agendar llamada</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#packs">Packs</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <a class="btn btn--gold nav__cta" href="#contacto">Agendar llamada</a>
-    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </nav>
 </header>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
-<section class="hero scales">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="container hero__inner">
-    <p class="pill reveal"><span class="pill__dot"></span> Agencia boutique · Cupos limitados por mes</p>
-    <h1 class="reveal">Tu marca, en el <em>nivel</em> que mereces ser <em>recordada.</em></h1>
-    <p class="lead reveal">Construimos presencia, autoridad y sistemas de venta para marcas personales y negocios que ya no quieren pasar desapercibidos.</p>
-    <div class="hero__actions reveal">
-      <a class="btn btn--gold btn--lg" href="#contacto">Quiero mi estrategia <span aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost btn--lg" href="#servicios">Ver servicios</a>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__flow"></div>
+  </div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">Agencia de Marketing &amp; Crecimiento Digital</p>
+    <h1 class="display hero__title" data-split>Marcas hechas para ser <em>elegidas.</em></h1>
+    <p class="hero__lead">Convertimos tu presencia digital en autoridad: contenido que se recuerda, campañas que venden y una imagen a la altura de tu ambición.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--gold" href="#contacto">Empezar proyecto <span class="btn__arr" aria-hidden="true">→</span></a>
+      <a class="btn btn--line" href="#sectores">Ver nuestro trabajo <span class="btn__arr" aria-hidden="true">→</span></a>
     </div>
+  </div>
+  <div class="hero__meta">
+    <p>Social Media · Contenido · Ads · Web</p>
+    <p class="hero__scroll">Desliza <span aria-hidden="true">↓</span> abajo</p>
+    <p>Marcas, elevadas.</p>
+  </div>
+</section>
 
-    <div class="hero__emblem reveal" aria-hidden="false">
-      <div class="emblem">
-        <img src="assets/emblema.jpg" alt="Emblema GL Prime Group: corona dorada sobre piel de serpiente negra" width="600" height="582">
+<!-- ================= ESTÁNDAR + MARQUESINA ================= -->
+<section class="standard">
+  <div class="wrap">
+    <h2 class="display standard__title" data-split>El estándar <em>GL Prime</em></h2>
+    <div class="standard__card" data-parallax>
+      <div class="standard__flow" aria-hidden="true"></div>
+      <img class="standard__emblem" src="assets/emblema.jpg" alt="Emblema de GL Prime Group: corona dorada sobre piel de black mamba" width="600" height="582" loading="lazy">
+      <span class="display standard__tag" aria-hidden="true">Prime</span>
+    </div>
+    <p class="standard__text">Una forma de trabajar donde cada publicación, cada campaña y cada respuesta reflejan el nivel de la marca que representamos.</p>
+  </div>
+  <p class="label label--dot standard__label">Para marcas, creadores y empresas</p>
+  <div class="marquee" aria-label="Sectores con los que trabajamos">
+    <div class="marquee__track">
+      <span>Motorsport</span><b aria-hidden="true">✱</b><span>Real Estate</span><b aria-hidden="true">✱</b><span>Creadores</span><b aria-hidden="true">✱</b><span>Modelos</span><b aria-hidden="true">✱</b><span>Moda &amp; Lujo</span><b aria-hidden="true">✱</b><span>Empresas</span><b aria-hidden="true">✱</b>
+      <span aria-hidden="true">Motorsport</span><b aria-hidden="true">✱</b><span aria-hidden="true">Real Estate</span><b aria-hidden="true">✱</b><span aria-hidden="true">Creadores</span><b aria-hidden="true">✱</b><span aria-hidden="true">Modelos</span><b aria-hidden="true">✱</b><span aria-hidden="true">Moda &amp; Lujo</span><b aria-hidden="true">✱</b><span aria-hidden="true">Empresas</span><b aria-hidden="true">✱</b>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTORES (galería fijada al scroll) ================= -->
+<section class="work" id="sectores">
+  <div class="wrap work__intro">
+    <p class="label label--dot">Sectores</p>
+    <h2 class="display h2" data-split>Hechos para <em>destacar.</em></h2>
+    <p class="muted">Cada sector tiene su propio lenguaje. Lo dominamos para que tu marca hable con la autoridad de quien lidera.</p>
+  </div>
+
+  <div class="work__pin" id="work-pin">
+    <div class="work__sticky">
+      <div class="work__stage" id="work-stage">
+        <!-- Visuales generados por CSS: reemplazables por fotos reales de cada sector -->
+        <article class="slide" data-cat="Velocidad &amp; Patrocinios" data-title="Motorsport" data-tags="Redes · Contenido · Prensa">
+          <div class="slide__img v1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V3M9.8 13.3 4 17M14.2 13.3 20 17"/></svg></div>
+          <span class="slide__n">01</span>
+        </article>
+        <article class="slide" data-cat="Propiedades Premium" data-title="Real Estate" data-tags="Ads · Web · Video">
+          <div class="slide__img v2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></div>
+          <span class="slide__n">02</span>
+        </article>
+        <article class="slide" data-cat="Audiencias &amp; Comunidad" data-title="Creadores" data-tags="Estrategia · Edición · Crecimiento">
+          <div class="slide__img v3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div>
+          <span class="slide__n">03</span>
+        </article>
+        <article class="slide" data-cat="Talento &amp; Imagen" data-title="Modelos" data-tags="Branding · Contenido · Marcas">
+          <div class="slide__img v4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg></div>
+          <span class="slide__n">04</span>
+        </article>
+        <article class="slide" data-cat="Exclusividad" data-title="Moda &amp; Lujo" data-tags="Dirección creativa · Ads · Web">
+          <div class="slide__img v5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg></div>
+          <span class="slide__n">05</span>
+        </article>
+        <article class="slide" data-cat="Negocios en Crecimiento" data-title="Empresas" data-tags="Performance · Embudos · IA">
+          <div class="slide__img v6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+          <span class="slide__n">06</span>
+        </article>
+      </div>
+
+      <div class="work__info wrap" aria-live="polite">
+        <p class="work__cat" id="work-cat">Velocidad &amp; Patrocinios</p>
+        <h3 class="display work__title" id="work-title">Motorsport</h3>
+        <p class="work__tags" id="work-tags">Redes · Contenido · Prensa</p>
+        <div class="work__row">
+          <p class="work__count"><b id="work-i">01</b> / 06</p>
+          <a class="btn btn--gold btn--sm" href="#contacto">Hablemos <span class="btn__arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="work__bar"><span id="work-bar"></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FRANJA ============ -->
-<section class="strip" aria-label="Capacidades">
-  <div class="marquee">
-    <div class="marquee__track">
-      <span>Estrategia de marca</span><i>◆</i><span>Contenido de autoridad</span><i>◆</i><span>Publicidad de performance</span><i>◆</i><span>Embudos de venta</span><i>◆</i><span>Diseño web premium</span><i>◆</i><span>Automatización</span><i>◆</i>
-      <span aria-hidden="true">Estrategia de marca</span><i aria-hidden="true">◆</i><span aria-hidden="true">Contenido de autoridad</span><i aria-hidden="true">◆</i><span aria-hidden="true">Publicidad de performance</span><i aria-hidden="true">◆</i><span aria-hidden="true">Embudos de venta</span><i aria-hidden="true">◆</i><span aria-hidden="true">Diseño web premium</span><i aria-hidden="true">◆</i><span aria-hidden="true">Automatización</span><i aria-hidden="true">◆</i>
+<!-- ================= SERVICIOS (panel marfil) ================= -->
+<section class="panel panel--ivory services" id="servicios">
+  <div class="wrap services__grid">
+    <div class="services__head">
+      <p class="label label--dot">Lo que hacemos</p>
+      <h2 class="display h2" data-split>Cada detalle, con <em>intención.</em></h2>
+      <a class="btn btn--dark" href="#contacto">Explorar servicios <span class="btn__arr" aria-hidden="true">→</span></a>
     </div>
-  </div>
-</section>
-
-<!-- ============ SERVICIOS ============ -->
-<section class="section" id="servicios">
-  <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Servicios</p>
-      <h2>Todo lo que una marca de <em>primer nivel</em> necesita, bajo un mismo estándar.</h2>
-    </header>
-    <div class="grid grid--3">
-      <article class="card reveal">
-        <span class="card__num">01</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg>
-        <h3>Estrategia y posicionamiento</h3>
-        <p>Definimos quién eres, a quién le hablas y por qué te eligen. Una narrativa clara que justifica precios altos.</p>
-      </article>
-      <article class="card reveal">
-        <span class="card__num">02</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-        <h3>Contenido y producción</h3>
-        <p>Video, foto y copy con acabado editorial para que cada pieza transmita autoridad antes de que digas una palabra.</p>
-      </article>
-      <article class="card reveal">
-        <span class="card__num">03</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-        <h3>Publicidad de performance</h3>
-        <p>Campañas en Meta, Google y TikTok orientadas a ventas reales, medidas por rentabilidad y no por likes.</p>
-      </article>
-      <article class="card reveal">
-        <span class="card__num">04</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>
-        <h3>Embudos y sistemas de venta</h3>
-        <p>Del primer clic al cierre: páginas, secuencias y seguimiento que convierten atención en clientes.</p>
-      </article>
-      <article class="card reveal">
-        <span class="card__num">05</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <h3>Diseño web de lujo</h3>
-        <p>Sitios rápidos, elegantes y pensados para vender. Cada detalle responde a la imagen de tu marca.</p>
-      </article>
-      <article class="card reveal">
-        <span class="card__num">06</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
-        <h3>Automatización e IA</h3>
-        <p>Atención, agenda y seguimiento automáticos para que tu tiempo se dedique solo a lo que genera ingresos.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MÉTODO ============ -->
-<section class="section section--alt scales" id="metodo">
-  <div class="container">
-    <header class="section__head section__head--center reveal">
-      <p class="eyebrow">Método GL Prime</p>
-      <h2>Un proceso <em>preciso</em>, sin improvisación.</h2>
-    </header>
-    <ol class="steps">
-      <li class="step reveal"><span class="step__n">I</span><h3>Diagnóstico</h3><p>Auditamos tu marca, tu mercado y tu competencia para encontrar la ventaja real.</p></li>
-      <li class="step reveal"><span class="step__n">II</span><h3>Arquitectura</h3><p>Diseñamos el posicionamiento, la oferta y el plan de crecimiento a 90 días.</p></li>
-      <li class="step reveal"><span class="step__n">III</span><h3>Ejecución</h3><p>Producimos, lanzamos y optimizamos con reportes claros y sin intermediarios.</p></li>
-      <li class="step reveal"><span class="step__n">IV</span><h3>Escala</h3><p>Duplicamos lo que funciona y eliminamos lo que no, hasta consolidar el liderazgo.</p></li>
+    <ol class="services__list">
+      <li class="svc reveal"><span class="svc__n">01</span><h3 class="display svc__t">Social Media</h3><p>Gestión completa de tus redes: estrategia, calendario, publicación y comunidad, con respuestas rápidas y tono de marca.</p></li>
+      <li class="svc reveal"><span class="svc__n">02</span><h3 class="display svc__t">Contenido</h3><p>Foto, video y reels con acabado editorial, pensados para detener el scroll y construir autoridad.</p></li>
+      <li class="svc reveal"><span class="svc__n">03</span><h3 class="display svc__t">Publicidad</h3><p>Campañas en Meta, TikTok y Google medidas por ventas y clientes reales, no por métricas de vanidad.</p></li>
+      <li class="svc reveal"><span class="svc__n">04</span><h3 class="display svc__t">Diseño Web</h3><p>Sitios rápidos, elegantes y orientados a convertir, a la altura de la imagen que proyectas.</p></li>
+      <li class="svc reveal"><span class="svc__n">05</span><h3 class="display svc__t">Branding</h3><p>Identidad visual, posicionamiento y mensaje para que tu marca se reconozca al primer vistazo.</p></li>
+      <li class="svc reveal"><span class="svc__n">06</span><h3 class="display svc__t">Prensa &amp; PR</h3><p>Apariciones y alianzas estratégicas que suman credibilidad y abren puertas nuevas.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ============ POR QUÉ ============ -->
-<section class="section" id="nosotros">
-  <div class="container split">
-    <div class="split__text reveal">
-      <p class="eyebrow">Por qué GL Prime</p>
-      <h2>Menos clientes. <em>Más atención</em> a cada uno.</h2>
-      <p>Trabajamos con un número reducido de marcas por mes. Eso nos permite dedicarle a tu proyecto el criterio, el cuidado y la velocidad que una agencia masiva no puede ofrecer.</p>
-      <ul class="checks">
-        <li>Trato directo con quienes diseñan y ejecutan tu estrategia</li>
-        <li>Estética y mensaje coherentes en cada punto de contacto</li>
-        <li>Decisiones basadas en datos, presentadas con transparencia</li>
-        <li>Enfoque en ingresos, no en métricas de vanidad</li>
-      </ul>
-      <a class="btn btn--gold" href="#contacto">Hablemos de tu marca</a>
+<!-- ================= POR QUÉ (tarjetas apiladas) ================= -->
+<section class="panel panel--dark why" id="nosotros">
+  <div class="wrap">
+    <div class="why__intro">
+      <p class="label label--dot">Por qué GL Prime</p>
+      <h2 class="display h2" data-split>Más que una <em>agencia.</em></h2>
+      <p class="muted">Tres razones por las que las marcas nos eligen y se quedan.</p>
     </div>
-    <aside class="split__panel reveal" aria-label="Principios">
-      <div class="crest">
-        <img src="assets/emblema.jpg" alt="" width="300" height="291" loading="lazy">
+    <div class="stack">
+      <article class="scard scard--dark">
+        <header class="scard__top"><span class="scard__n">01</span><span class="scard__rule"></span><span class="scard__k">Trato</span>
+          <span class="scard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span></header>
+        <h3 class="display scard__t">Atención directa</h3>
+        <p>Un responsable dedicado a tu marca, respuestas en el día y cero mensajes perdidos. Hablas con quien hace el trabajo.</p>
+      </article>
+      <article class="scard scard--gold">
+        <header class="scard__top"><span class="scard__n">02</span><span class="scard__rule"></span><span class="scard__k">Calidad</span>
+          <span class="scard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/></svg></span></header>
+        <h3 class="display scard__t">Obsesión por el detalle</h3>
+        <p>Cada copy, cada transición y cada color se revisa. Lo que sale con nuestro nombre sale impecable.</p>
+      </article>
+      <!-- Compromisos de servicio: ajusta los valores a lo que realmente ofreces -->
+      <article class="scard scard--gold scard--stats">
+        <dl class="stats">
+          <div><dt class="display"><span data-count="24">0</span><small>h</small></dt><dd>Tiempo máximo de respuesta</dd></div>
+          <div><dt class="display"><span data-count="1">0</span></dt><dd>Responsable dedicado a tu marca</dd></div>
+          <div><dt class="display"><span data-count="100">0</span><small>%</small></dt><dd>Reportes claros, cada mes</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESO (tarjetas apiladas) ================= -->
+<section class="process" id="proceso">
+  <div class="wrap">
+    <div class="why__intro">
+      <p class="label label--dot">Cómo trabajamos</p>
+      <h2 class="display h2" data-split>De la idea al <em>resultado.</em></h2>
+      <p class="muted">Cinco pasos, un calendario claro. Siempre sabes qué sigue.</p>
+      <a class="btn btn--line" href="#contacto">Empezar ahora <span class="btn__arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="stack stack--process">
+      <article class="scard scard--dark"><header class="scard__top"><span class="scard__n">01</span><span class="scard__rule"></span><span class="scard__k">Diagnóstico</span><span class="scard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span></header>
+        <h3 class="display scard__t">Empezamos por tu marca</h3><p>Analizamos tu situación, tu audiencia, tu competencia y tus objetivos.</p></article>
+      <article class="scard scard--dark"><header class="scard__top"><span class="scard__n">02</span><span class="scard__rule"></span><span class="scard__k">Estrategia</span><span class="scard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span></header>
+        <h3 class="display scard__t">Diseñamos el plan</h3><p>Posicionamiento, pilares de contenido, canales y metas medibles a 90 días.</p></article>
+      <article class="scard scard--dark"><header class="scard__top"><span class="scard__n">03</span><span class="scard__rule"></span><span class="scard__k">Creación</span><span class="scard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span></header>
+        <h3 class="display scard__t">Producimos el contenido</h3><p>Fotos, videos, diseños y textos alineados a tu imagen y aprobados por ti.</p></article>
+      <article class="scard scard--dark"><header class="scard__top"><span class="scard__n">04</span><span class="scard__rule"></span><span class="scard__k">Lanzamiento</span><span class="scard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></svg></span></header>
+        <h3 class="display scard__t">Activamos y medimos</h3><p>Publicamos, lanzamos campañas y seguimos cada resultado en tiempo real.</p></article>
+      <article class="scard scard--gold"><header class="scard__top"><span class="scard__n">05</span><span class="scard__rule"></span><span class="scard__k">Escala</span><span class="scard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></header>
+        <h3 class="display scard__t">Escalamos lo que funciona</h3><p>Duplicamos lo que da resultados y ajustamos el resto, mes a mes.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LA DIFERENCIA (panel marfil) ================= -->
+<!-- Cuando tengas testimonios reales, este bloque puede convertirse en "Lo que dicen nuestros clientes" -->
+<section class="panel panel--ivory diff" id="diferencia">
+  <div class="wrap">
+    <div class="diff__head">
+      <p class="label label--dot">La diferencia</p>
+      <h2 class="display h2" data-split>Lo que mereces de una <em>agencia.</em></h2>
+    </div>
+    <div class="diff__cards">
+      <article class="qcard qcard--light reveal">
+        <span class="qcard__mark" aria-hidden="true">“</span>
+        <p class="qcard__q">Respuestas que tardan días, plantillas genéricas y reportes que nadie entiende.</p>
+        <footer><p class="display qcard__who">Lo habitual</p><p class="qcard__role">En la mayoría de agencias</p></footer>
+      </article>
+      <article class="qcard qcard--dark reveal">
+        <span class="qcard__mark" aria-hidden="true">“</span>
+        <p class="qcard__q">Un equipo que responde, contenido hecho a tu medida y números claros que puedes revisar cuando quieras.</p>
+        <footer><p class="display qcard__who">El estándar GL Prime</p><p class="qcard__role">Con cada cliente, sin excepción</p></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKS ================= -->
+<section class="panel panel--dark pricing" id="packs">
+  <div class="wrap">
+    <div class="pricing__head">
+      <p class="label label--dot">Packs</p>
+      <h2 class="display h2" data-split>Planes <em>claros.</em></h2>
+      <p class="muted">Elige el nivel de acompañamiento que se ajusta a tu marca.</p>
+    </div>
+    <!-- Precios: reemplaza "A medida" por tus valores cuando los definas -->
+    <div class="plans">
+      <article class="plan reveal">
+        <h3 class="display plan__name">Essential</h3>
+        <p class="plan__for">Para marcas personales y negocios que empiezan.</p>
+        <p class="display plan__price">A medida</p><p class="plan__per">/ mes</p>
+        <ul class="plan__list"><li>1 red social gestionada</li><li>12 publicaciones al mes</li><li>Diseño de plantillas de marca</li><li>Reporte mensual</li></ul>
+        <a class="btn btn--white btn--block" href="#contacto">Consultar <span class="btn__arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="plan plan--gold reveal">
+        <div class="plan__toprow"><h3 class="display plan__name">Prime</h3><span class="plan__badge">Más elegido</span></div>
+        <p class="plan__for">Para marcas que quieren crecer con constancia.</p>
+        <p class="display plan__price">A medida</p><p class="plan__per">/ mes</p>
+        <ul class="plan__list"><li>2 redes sociales gestionadas</li><li>Contenido foto y video</li><li>Publicidad en Meta y TikTok</li><li>Gestión de comunidad</li><li>Reunión y reporte mensual</li></ul>
+        <a class="btn btn--black btn--block" href="#contacto">Elegir Prime <span class="btn__arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="plan reveal">
+        <h3 class="display plan__name">Royal</h3>
+        <p class="plan__for">Para quienes buscan liderar su sector.</p>
+        <p class="display plan__price">A medida</p><p class="plan__per">/ mes</p>
+        <ul class="plan__list"><li>Redes ilimitadas</li><li>Dirección creativa dedicada</li><li>Web premium a medida</li><li>Prensa y alianzas</li><li>Soporte prioritario</li></ul>
+        <a class="btn btn--white btn--block" href="#contacto">Consultar <span class="btn__arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta reveal" id="contacto">
+      <div class="cta__flow" aria-hidden="true"></div>
+      <h2 class="display cta__title" data-split>¿Listo para subir de <em>nivel?</em></h2>
+      <p>Cuéntanos sobre tu marca. Te respondemos en menos de 24 horas con una propuesta clara.</p>
+      <div class="cta__btns">
+        <a class="btn btn--gold" href="#" data-contact="email">Empezar mi proyecto <span class="btn__arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--line" href="#" data-contact="whatsapp">Escribir por WhatsApp <span class="btn__arr" aria-hidden="true">→</span></a>
       </div>
-      <dl class="principles">
-        <div><dt>Exclusividad</dt><dd>Cupos limitados cada mes</dd></div>
-        <div><dt>Precisión</dt><dd>Cada decisión con un porqué</dd></div>
-        <div><dt>Resultados</dt><dd>Medimos lo que mueve el negocio</dd></div>
-      </dl>
-    </aside>
-  </div>
-</section>
-
-<!-- ============ PACKS ============ -->
-<section class="section section--alt" id="packs">
-  <div class="container">
-    <header class="section__head section__head--center reveal">
-      <p class="eyebrow">Packs</p>
-      <h2>Elige el nivel de <em>acompañamiento</em>.</h2>
-      <p class="muted">Los alcances y valores se definen en la llamada según tu etapa y objetivos.</p>
-    </header>
-    <div class="grid grid--3 pricing">
-      <article class="plan reveal">
-        <h3>Essential</h3>
-        <p class="plan__for">Para marcas que están empezando a profesionalizarse.</p>
-        <ul class="checks checks--sm">
-          <li>Diagnóstico y posicionamiento</li>
-          <li>Identidad y línea visual</li>
-          <li>Landing page de alto impacto</li>
-          <li>Plan de contenido mensual</li>
-        </ul>
-        <a class="btn btn--ghost btn--block" href="#contacto">Consultar</a>
-      </article>
-      <article class="plan plan--featured reveal">
-        <span class="plan__tag">Más elegido</span>
-        <h3>Prime</h3>
-        <p class="plan__for">Para negocios que quieren crecer con método y consistencia.</p>
-        <ul class="checks checks--sm">
-          <li>Todo lo de Essential</li>
-          <li>Producción de video y foto</li>
-          <li>Publicidad de performance</li>
-          <li>Embudo y automatizaciones</li>
-          <li>Reporte y reunión mensual</li>
-        </ul>
-        <a class="btn btn--gold btn--block" href="#contacto">Consultar</a>
-      </article>
-      <article class="plan reveal">
-        <h3>Royal</h3>
-        <p class="plan__for">Para quienes buscan liderar su categoría.</p>
-        <ul class="checks checks--sm">
-          <li>Todo lo de Prime</li>
-          <li>Dirección creativa dedicada</li>
-          <li>Sitio web premium a medida</li>
-          <li>Estrategia de autoridad y PR</li>
-          <li>Soporte prioritario</li>
-        </ul>
-        <a class="btn btn--ghost btn--block" href="#contacto">Consultar</a>
-      </article>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="section" id="faq">
-  <div class="container container--narrow">
-    <header class="section__head section__head--center reveal">
-      <p class="eyebrow">Preguntas frecuentes</p>
-      <h2>Lo que suelen <em>preguntarnos</em>.</h2>
-    </header>
-    <div class="faq reveal">
-      <details><summary>¿Con qué tipo de marcas trabajan?</summary><p>Con marcas personales, profesionales y negocios que ya tienen una oferta y quieren posicionarse con una imagen más sólida y vender con más consistencia.</p></details>
-      <details><summary>¿Cuánto tarda en verse el primer resultado?</summary><p>La identidad y la web se entregan en semanas. Los resultados comerciales dependen del canal y la oferta; lo definimos con objetivos claros en el diagnóstico.</p></details>
-      <details><summary>¿Hay contratos de permanencia?</summary><p>Los alcances se acuerdan por etapas. Lo conversamos en la llamada para que se ajuste a tu situación.</p></details>
-      <details><summary>¿Cómo empiezo?</summary><p>Agenda una llamada de diagnóstico. En ella evaluamos si podemos ayudarte y te proponemos un camino concreto.</p></details>
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap faq__grid">
+    <div class="faq__head">
+      <p class="label label--dot">FAQ</p>
+      <h2 class="display h2" data-split>Preguntas, <em>respondidas.</em></h2>
+      <a class="btn btn--line" href="#" data-contact="email">Otra pregunta <span class="btn__arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="faq__list">
+      <details><summary class="display">¿Con qué tipo de marcas trabajan?<span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Con marcas personales, creadores, modelos, inmobiliarias, equipos de motorsport, firmas de moda y empresas que quieren una imagen sólida y resultados medibles.</p></div></details>
+      <details><summary class="display">¿Qué tan rápido responden?<span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Respondemos en el día. Tienes un responsable dedicado y un canal directo con el equipo, sin intermediarios.</p></div></details>
+      <details><summary class="display">¿Puedo aprobar el contenido antes de publicar?<span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Sí. Compartimos el calendario y cada pieza para tu aprobación antes de que salga.</p></div></details>
+      <details><summary class="display">¿Hay permanencia mínima?<span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Trabajamos por etapas con objetivos claros. Lo definimos juntos en la primera llamada según tu situación.</p></div></details>
+      <details><summary class="display">¿Cómo empezamos?<span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Escríbenos, agendamos una llamada de diagnóstico y en pocos días tienes una propuesta concreta.</p></div></details>
     </div>
   </div>
 </section>
 
-<!-- ============ CTA / CONTACTO ============ -->
-<section class="cta scales" id="contacto">
-  <div class="container cta__inner">
-    <div class="cta__text reveal">
-      <p class="eyebrow">Contacto</p>
-      <h2>Reserva tu <em>llamada de diagnóstico.</em></h2>
-      <p class="lead">Cuéntanos sobre tu marca. Te respondemos con una propuesta clara.</p>
-    </div>
-    <form class="form reveal" id="contact-form" novalidate>
-      <label>Nombre<input name="nombre" type="text" autocomplete="name" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email" required></label>
-      <label>¿Qué quieres lograr?<textarea name="mensaje" rows="4" required></textarea></label>
-      <button class="btn btn--gold btn--lg btn--block" type="submit">Enviar solicitud</button>
-      <p class="form__note" id="form-note" role="status"></p>
-    </form>
-  </div>
+<!-- ================= CIERRE ================= -->
+<section class="closing">
+  <div class="closing__glow" aria-hidden="true"></div>
+  <p class="closing__tag">Marcas, elevadas.</p>
+  <h2 class="display closing__title" data-split>Convirtamos tu marca en la <em>referencia</em> de tu sector.</h2>
+  <a class="btn btn--gold" href="#" data-contact="email">Empezar proyecto <span class="btn__arr" aria-hidden="true">→</span></a>
 </section>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="container footer__inner">
-    <a class="brand" href="#top"><img src="assets/emblema.jpg" width="40" height="40" alt="" class="brand__mark"><span class="brand__name">GL <em>Prime</em> Group</span></a>
-    <nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#packs">Packs</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a></nav>
-    <p class="footer__legal">© <span id="year">2026</span> GL Prime Group. Todos los derechos reservados.</p>
+<!-- ================= FOOTER (panel marfil) ================= -->
+<footer class="panel panel--ivory footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <form class="news" id="news" novalidate>
+        <p class="news__k">Newsletter</p>
+        <h2 class="display news__t" data-split>Ideas de crecimiento, directo a tu <em>email.</em></h2>
+        <p class="news__p">Estrategias, tendencias y consejos para hacer crecer tu marca. Sin spam.</p>
+        <label class="sr" for="news-email">Email</label>
+        <input id="news-email" type="email" placeholder="Tu email" autocomplete="email" required>
+        <button class="btn btn--gold btn--block" type="submit">Suscribirme <span class="btn__arr" aria-hidden="true">→</span></button>
+        <p class="news__msg" id="news-msg" role="status"></p>
+      </form>
+
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <img src="assets/emblema.jpg" alt="" width="64" height="62" loading="lazy">
+          <p class="display">Agencia de marketing &amp; crecimiento digital</p>
+          <p class="muted-d">Marcas, elevadas.</p>
+        </div>
+        <nav aria-label="Explorar"><p class="footer__k">Explorar</p>
+          <a href="#inicio" class="is-current">Inicio</a><a href="#sectores">Sectores</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#proceso">Proceso</a><a href="#packs">Packs</a><a href="#faq">FAQ</a></nav>
+        <nav aria-label="Redes"><p class="footer__k">Redes</p>
+          <a href="#" data-social="instagram">Instagram</a><a href="#" data-social="tiktok">TikTok</a><a href="#" data-social="linkedin">LinkedIn</a><a href="#" data-contact="whatsapp">WhatsApp</a></nav>
+        <div><p class="footer__k">Contacto</p>
+          <a href="#" data-contact="email" data-show-email>Email</a>
+          <p class="muted-d">Atención en todo el mundo · Remoto</p>
+          <a class="btn btn--black" href="#" data-contact="email">Empezar proyecto <span class="btn__arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="display footer__giant" aria-hidden="true">GL PRIME</p>
+  <div class="wrap footer__legal">
+    <p>© <span id="year">2026</span> GL Prime Group — Agencia de marketing &amp; crecimiento digital. Todos los derechos reservados.</p>
+    <p><a href="#">Privacidad</a><a href="#">Términos y condiciones</a></p>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
